@@ -8,10 +8,14 @@ namespace KurtBorgEnterpriseHome.Controllers
     public class CatalogController : Controller
     {
         private readonly ApplicationDbContext _context;
+        private readonly IItemsRepository _repository;
 
-        public CatalogController(ApplicationDbContext context)
+        public CatalogController(
+            ApplicationDbContext context,
+            [FromKeyedServices("Database")] IItemsRepository repository)
         {
             _context = context;
+            _repository = repository;
         }
 
         public async Task<IActionResult> Index(string view = "card", bool pending = false)
@@ -80,6 +84,51 @@ namespace KurtBorgEnterpriseHome.Controllers
 
             TempData["Success"] = $"Successfully approved {selectedIds.Count} item(s).";
             return RedirectToAction("Index", new { pending = true });
+        }
+
+        // Show only approved restaurants in card view
+        public async Task<IActionResult> ApprovedRestaurants()
+        {
+            var allItems = await _repository.GetAllAsync();
+            var approvedRestaurants = allItems
+                .OfType<Restaurant>()
+                .Where(r => r.Status.ToLower() == "approved")
+                .Cast<IItemValidating>()
+                .ToList();
+
+            ViewBag.ViewType = "card";
+            ViewBag.IsPending = false;
+            ViewBag.Title = "Approved Restaurants";
+
+            return View("Catalog", approvedRestaurants);
+        }
+
+        // Show approved menu items for a specific restaurant in list view
+        public async Task<IActionResult> RestaurantMenuItems(int restaurantId)
+        {
+            var allItems = await _repository.GetAllAsync();
+            
+            // Get the restaurant
+            var restaurant = allItems.OfType<Restaurant>().FirstOrDefault(r => r.Id == restaurantId);
+            if (restaurant == null)
+            {
+                TempData["Error"] = "Restaurant not found.";
+                return RedirectToAction("ApprovedRestaurants");
+            }
+
+            // Get approved menu items for this restaurant
+            var menuItems = allItems
+                .OfType<MenuItem>()
+                .Where(m => m.RestaurantId == restaurantId && m.Status.ToLower() == "approved")
+                .Cast<IItemValidating>()
+                .ToList();
+
+            ViewBag.ViewType = "row";
+            ViewBag.IsPending = false;
+            ViewBag.Title = $"Menu Items - {restaurant.Name}";
+            ViewBag.RestaurantName = restaurant.Name;
+
+            return View("Catalog", menuItems);
         }
     }
 }

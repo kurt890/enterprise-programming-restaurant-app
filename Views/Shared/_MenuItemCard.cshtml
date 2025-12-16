@@ -1,6 +1,16 @@
 @model KurtBorgEnterpriseHome.Models.MenuItem
 
 <div class="card h-100">
+    @if (!string.IsNullOrEmpty(Model.ImagePath))
+    {
+        <img src="@Model.ImagePath" class="card-img-top" alt="@Model.Title" style="height: 200px; object-fit: cover;" />
+    }
+    else
+    {
+        <div class="card-img-top bg-secondary d-flex align-items-center justify-content-center" style="height: 200px;">
+            <span class="text-white display-4">🍽️</span>
+        </div>
+    }
     <div class="card-header bg-success text-white">
         <h5 class="mb-0">🍽️ Menu Item</h5>
     </div>

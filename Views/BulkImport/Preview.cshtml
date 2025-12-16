@@ -11,6 +11,14 @@
         <strong>@Model.Count</strong> item(s) parsed from the file.
     </div>
 
+    <div class="alert alert-warning">
+        <h5><i class="bi bi-download"></i> Step 1: Download Image Template</h5>
+        <p>Download the ZIP file containing folders for each item. Replace the default images with your own images, maintaining the folder structure.</p>
+        <a asp-action="DownloadImageTemplate" class="btn btn-primary">
+            <i class="bi bi-download"></i> Download Image Template ZIP
+        </a>
+    </div>
+
     <div class="row">
         @foreach (var item in Model)
         {
@@ -50,9 +58,23 @@
         }
     </div>
 
-    <form method="post" asp-controller="BulkImport" asp-action="Commit">
-        <button type="submit" class="btn btn-success btn-lg">Commit to Database</button>
-        <a asp-action="Index" class="btn btn-secondary btn-lg">Cancel</a>
+    <form method="post" asp-controller="BulkImport" asp-action="Commit" enctype="multipart/form-data" class="mt-4">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5><i class="bi bi-upload"></i> Step 2: Upload Images and Commit</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <label for="zipFile" class="form-label">Upload ZIP with Images (Optional)</label>
+                    <input type="file" class="form-control" id="zipFile" name="zipFile" accept=".zip" />
+                    <small class="form-text text-muted">Upload the ZIP file with your custom images. If not provided, items will be saved without images.</small>
+                </div>
+                <button type="submit" class="btn btn-success btn-lg">
+                    <i class="bi bi-check-circle"></i> Commit to Database
+                </button>
+                <a asp-action="Index" class="btn btn-secondary btn-lg">Cancel</a>
+            </div>
+        </div>
     </form>
 </div>
 

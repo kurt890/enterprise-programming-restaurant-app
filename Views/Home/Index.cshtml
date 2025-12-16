@@ -1,8 +1,46 @@
-﻿@{
+﻿﻿@{
     ViewData["Title"] = "Home Page";
 }
 
 <div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+    <h1 class="display-4">Restaurant & Menu Management</h1>
+    <p class="lead">Enterprise Programming Assignment - Kurt Borg</p>
+</div>
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h5 class="card-title">🍴 Browse Restaurants</h5>
+                    <p class="card-text">View approved restaurants and their menu items</p>
+                    <a asp-controller="Catalog" asp-action="ApprovedRestaurants" class="btn btn-primary">
+                        View Restaurants
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h5 class="card-title">📤 Bulk Import</h5>
+                    <p class="card-text">Import restaurants and menu items from JSON</p>
+                    <a asp-controller="BulkImport" asp-action="Index" class="btn btn-success">
+                        Bulk Import
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h5 class="card-title">✅ Approve Items</h5>
+                    <p class="card-text">Review and approve pending items</p>
+                    <a asp-controller="Catalog" asp-action="Index" asp-route-pending="true" class="btn btn-warning">
+                        Pending Items
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>

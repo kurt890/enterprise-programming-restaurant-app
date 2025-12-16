@@ -23,6 +23,9 @@ namespace KurtBorgEnterpriseHome.Models
         [StringLength(50)]
         public string Status { get; set; } = "Pending";
 
+        [StringLength(500)]
+        public string? ImagePath { get; set; }
+
         // Navigation property
         [ForeignKey("RestaurantId")]
         public virtual Restaurant? Restaurant { get; set; }

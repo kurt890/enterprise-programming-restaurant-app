@@ -22,6 +22,9 @@ namespace KurtBorgEnterpriseHome.Models
         [StringLength(50)]
         public string Status { get; set; } = "Pending";
 
+        [StringLength(500)]
+        public string? ImagePath { get; set; }
+
         // Navigation property
         public virtual ICollection<MenuItem> MenuItems { get; set; } = new List<MenuItem>();
 
