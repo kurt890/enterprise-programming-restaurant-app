@@ -1,0 +1,54 @@
+[
+  {
+    "Type": "Restaurant",
+    "Name": "The Italian Place",
+    "OwnerEmailAddress": "owner@italianplace.com"
+  },
+  {
+    "Type": "Restaurant",
+    "Name": "Sushi Master",
+    "OwnerEmailAddress": "owner@sushimaster.com"
+  },
+  {
+    "Type": "Restaurant",
+    "Name": "Burger House",
+    "OwnerEmailAddress": "owner@burgerhouse.com"
+  },
+  {
+    "Type": "MenuItem",
+    "Title": "Margherita Pizza",
+    "Price": 12.99,
+    "RestaurantId": 1
+  },
+  {
+    "Type": "MenuItem",
+    "Title": "Carbonara Pasta",
+    "Price": 15.50,
+    "RestaurantId": 1
+  },
+  {
+    "Type": "MenuItem",
+    "Title": "California Roll",
+    "Price": 8.99,
+    "RestaurantId": 2
+  },
+  {
+    "Type": "MenuItem",
+    "Title": "Salmon Nigiri",
+    "Price": 6.50,
+    "RestaurantId": 2
+  },
+  {
+    "Type": "MenuItem",
+    "Title": "Classic Cheeseburger",
+    "Price": 10.99,
+    "RestaurantId": 3
+  },
+  {
+    "Type": "MenuItem",
+    "Title": "BBQ Bacon Burger",
+    "Price": 13.99,
+    "RestaurantId": 3
+  }
+]
+

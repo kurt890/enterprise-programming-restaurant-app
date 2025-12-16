@@ -1,0 +1,50 @@
+@{
+    ViewData["Title"] = "Bulk Import";
+}
+
+<div class="container mt-4">
+    <h2>Bulk Import Items</h2>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+
+    <div class="card">
+        <div class="card-body">
+            <form method="post" asp-action="BulkImport" enctype="multipart/form-data">
+                <div class="mb-3">
+                    <label for="jsonFile" class="form-label">Upload JSON File</label>
+                    <input type="file" class="form-control" id="jsonFile" name="jsonFile" accept=".json" required />
+                    <div class="form-text">Upload a JSON file containing restaurants or menu items.</div>
+                </div>
+                <div asp-validation-summary="All" class="text-danger"></div>
+                <button type="submit" class="btn btn-primary">Upload and Preview</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <h4>Sample JSON Format</h4>
+        <pre class="bg-light p-3">
+[
+  {
+    "Type": "Restaurant",
+    "Name": "The Italian Place",
+    "OwnerEmailAddress": "owner@italian.com"
+  },
+  {
+    "Type": "MenuItem",
+    "Title": "Margherita Pizza",
+    "Price": 12.99,
+    "RestaurantId": 1
+  }
+]
+        </pre>
+    </div>
+</div>
+

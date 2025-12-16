@@ -1,0 +1,176 @@
+@model IEnumerable<KurtBorgEnterpriseHome.Models.IItemValidating>
+@{
+    ViewData["Title"] = "Catalog";
+    var viewType = ViewBag.ViewType ?? "card";
+    var isPending = ViewBag.IsPending ?? false;
+}
+
+<div class="container mt-4">
+    <h2>@(isPending ? "Pending Items for Approval" : "Catalog")</h2>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+
+    <div class="mb-3">
+        <a asp-action="Index" asp-route-view="card" asp-route-pending="@isPending" class="btn btn-outline-primary @(viewType == "card" ? "active" : "")">
+            <i class="bi bi-grid-3x3"></i> Card View
+        </a>
+        <a asp-action="Index" asp-route-view="row" asp-route-pending="@isPending" class="btn btn-outline-primary @(viewType == "row" ? "active" : "")">
+            <i class="bi bi-list"></i> Row View
+        </a>
+        
+        @if (!isPending)
+        {
+            <a asp-action="Index" asp-route-pending="true" asp-route-view="@viewType" class="btn btn-warning">
+                View Pending Items
+            </a>
+        }
+        else
+        {
+            <a asp-action="Index" asp-route-pending="false" asp-route-view="@viewType" class="btn btn-info">
+                View All Items
+            </a>
+        }
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">No items found.</div>
+    }
+    else
+    {
+        @if (isPending)
+        {
+            <form method="post" asp-action="ApproveSelected">
+                @if (viewType == "card")
+                {
+                    <div class="row">
+                        @foreach (var item in Model)
+                        {
+                            <div class="col-md-4 mb-3">
+                                <div class="card-checkbox">
+                                    @if (item is KurtBorgEnterpriseHome.Models.Restaurant restaurant)
+                                    {
+                                        <input type="checkbox" name="selectedIds" value="@restaurant.Id" class="form-check-input position-absolute top-0 end-0 m-2" />
+                                    }
+                                    else if (item is KurtBorgEnterpriseHome.Models.MenuItem menuItem)
+                                    {
+                                        <input type="checkbox" name="selectedIds" value="@menuItem.Id" class="form-check-input position-absolute top-0 end-0 m-2" />
+                                    }
+                                    @await Html.PartialAsync(item.GetCardPartial(), item)
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th><input type="checkbox" id="selectAll" class="form-check-input" /></th>
+                                <th>Type</th>
+                                <th>Name/Title</th>
+                                <th>Details</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                @if (item is KurtBorgEnterpriseHome.Models.Restaurant restaurant)
+                                {
+                                    <tr>
+                                        <td><input type="checkbox" name="selectedIds" value="@restaurant.Id" class="form-check-input item-checkbox" /></td>
+                                        <td><span class="badge bg-primary">Restaurant</span></td>
+                                        <td>@restaurant.Name</td>
+                                        <td>Owner: @restaurant.OwnerEmailAddress</td>
+                                        <td><span class="badge bg-warning">@restaurant.Status</span></td>
+                                    </tr>
+                                }
+                                else if (item is KurtBorgEnterpriseHome.Models.MenuItem menuItem)
+                                {
+                                    <tr>
+                                        <td><input type="checkbox" name="selectedIds" value="@menuItem.Id" class="form-check-input item-checkbox" /></td>
+                                        <td><span class="badge bg-success">Menu Item</span></td>
+                                        <td>@menuItem.Title</td>
+                                        <td>Price: $@menuItem.Price.ToString("F2") | Restaurant ID: @menuItem.RestaurantId</td>
+                                        <td><span class="badge bg-warning">@menuItem.Status</span></td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                }
+                
+                <button type="submit" class="btn btn-success btn-lg">Approve Selected</button>
+            </form>
+        }
+        else
+        {
+            @if (viewType == "card")
+            {
+                <div class="row">
+                    @foreach (var item in Model)
+                    {
+                        <div class="col-md-4 mb-3">
+                            @await Html.PartialAsync(item.GetCardPartial(), item)
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Type</th>
+                            <th>Name/Title</th>
+                            <th>Details</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            @if (item is KurtBorgEnterpriseHome.Models.Restaurant restaurant)
+                            {
+                                <tr>
+                                    <td><span class="badge bg-primary">Restaurant</span></td>
+                                    <td>@restaurant.Name</td>
+                                    <td>Owner: @restaurant.OwnerEmailAddress</td>
+                                    <td><span class="badge @(restaurant.Status.ToLower() == "approved" ? "bg-success" : "bg-warning")">@restaurant.Status</span></td>
+                                </tr>
+                            }
+                            else if (item is KurtBorgEnterpriseHome.Models.MenuItem menuItem)
+                            {
+                                <tr>
+                                    <td><span class="badge bg-success">Menu Item</span></td>
+                                    <td>@menuItem.Title</td>
+                                    <td>Price: $@menuItem.Price.ToString("F2") | Restaurant: @(menuItem.Restaurant?.Name ?? "N/A")</td>
+                                    <td><span class="badge @(menuItem.Status.ToLower() == "approved" ? "bg-success" : "bg-warning")">@menuItem.Status</span></td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            }
+        }
+    }
+</div>
+
+@section Scripts {
+    <script>
+        document.getElementById('selectAll')?.addEventListener('change', function() {
+            const checkboxes = document.querySelectorAll('.item-checkbox');
+            checkboxes.forEach(checkbox => checkbox.checked = this.checked);
+        });
+    </script>
+}
+

@@ -1,0 +1,27 @@
+@model KurtBorgEnterpriseHome.Models.MenuItem
+
+<div class="card h-100">
+    <div class="card-header bg-success text-white">
+        <h5 class="mb-0">🍽️ Menu Item</h5>
+    </div>
+    <div class="card-body">
+        <h4 class="card-title">@Model.Title</h4>
+        <p class="card-text">
+            <strong>ID:</strong> @Model.Id<br />
+            <strong>Price:</strong> <span class="text-success fw-bold">$@Model.Price.ToString("F2")</span><br />
+            <strong>Restaurant ID:</strong> @Model.RestaurantId<br />
+            @if (Model.Restaurant != null)
+            {
+                <strong>Restaurant:</strong> @Model.Restaurant.Name<br />
+            }
+            <strong>Status:</strong> 
+            <span class="badge @(Model.Status.ToLower() == "approved" ? "bg-success" : Model.Status.ToLower() == "pending" ? "bg-warning" : "bg-secondary")">
+                @Model.Status
+            </span>
+        </p>
+    </div>
+    <div class="card-footer text-muted">
+        <small>Validators: @string.Join(", ", Model.GetValidators())</small>
+    </div>
+</div>
+
