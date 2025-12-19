@@ -125,7 +125,7 @@ namespace KurtBorgEnterpriseHome.Controllers
             IFormFile zipFile,
             [FromKeyedServices("InMemory")] IItemsRepository inMemoryRepository,
             [FromKeyedServices("Database")] IItemsRepository dbRepository,
-            IWebHostEnvironment environment)
+            [FromServices] IWebHostEnvironment environment)
         {
             try
             {

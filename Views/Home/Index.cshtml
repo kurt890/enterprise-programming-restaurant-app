@@ -9,7 +9,18 @@
 
 <div class="container mt-5">
     <div class="row">
-        <div class="col-md-4">
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h5 class="card-title">🔐 Login / Dashboard</h5>
+                    <p class="card-text">Access your account and manage approvals</p>
+                    <a asp-controller="Account" asp-action="Login" class="btn btn-info">
+                        Login
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
             <div class="card">
                 <div class="card-body text-center">
                     <h5 class="card-title">🍴 Browse Restaurants</h5>
@@ -20,7 +31,7 @@
                 </div>
             </div>
         </div>
-        <div class="col-md-4">
+        <div class="col-md-3">
             <div class="card">
                 <div class="card-body text-center">
                     <h5 class="card-title">📤 Bulk Import</h5>
@@ -31,7 +42,7 @@
                 </div>
             </div>
         </div>
-        <div class="col-md-4">
+        <div class="col-md-3">
             <div class="card">
                 <div class="card-body text-center">
                     <h5 class="card-title">✅ Approve Items</h5>

@@ -7,6 +7,7 @@ namespace KurtBorgEnterpriseHome.Repositories
         Task<List<IItemValidating>> GetAllAsync();
         Task SaveAsync(List<IItemValidating> items);
         Task ClearAsync();
+        Task<bool> ApproveAsync(string id);
     }
 }
 

@@ -37,6 +37,12 @@ namespace KurtBorgEnterpriseHome.Repositories
             _cache.Remove(CacheKey);
             return Task.CompletedTask;
         }
+
+        public Task<bool> ApproveAsync(string id)
+        {
+            // Not applicable for in-memory repository
+            return Task.FromResult(false);
+        }
     }
 }
 
